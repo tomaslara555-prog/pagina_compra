@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos para Motos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <nav class="site-nav">
+            <a href="#home" class="nav-brand">MotoShop</a>
+            <div class="nav-links">
+                <a href="#home">Inicio</a>
+                <a href="#catalogo">Productos</a>
+                <div class="nav-dropdown">
+                    <button type="button">Categorías</button>
+                    <div class="dropdown-menu">
+                        <button type="button" data-category="all">Todos</button>
+                        <button type="button" data-category="Cascos">Cascos</button>
+                        <button type="button" data-category="Ropa">Ropa</button>
+                        <button type="button" data-category="Accesorios">Accesorios</button>
+                        <button type="button" data-category="Componentes">Componentes</button>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="nav-search theme-toggle-btn" type="button" title="Cambiar tema">🌙</button>
+                <button id="search-toggle" class="nav-search" type="button">Buscar</button>
+            </div>
+        </nav>
+
+        <section id="home" class="home-hero">
+            <div class="hero-copy">
+                <span class="badge">Tienda de Repuestos</span>
+                <h1>Todo para tu moto, en un solo lugar</h1>
+                <p class="subtitle">Compra cascos, guantes, luces, repuestos y accesorios con estilo. Filtra por categoría o busca el producto exacto que necesitas.</p>
+                <div class="hero-actions">
+                    <a href="#catalogo" class="button button-primary">Ver Productos</a>
+                    <a href="#carrito" class="button button-secondary">Ir al Carrito</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.pexels.com/photos/1034663/pexels-photo-1034663.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Motocicleta moderna">
+            </div>
+        </section>
+
+        <div id="search-bar" class="search-bar">
+            <input id="search-input" type="search" placeholder="Buscar por producto, marca o categoría...">
+        </div>
+
+        <div id="catalogo" class="panel">
+            <div class="product-controls">
+                <div class="category-status">Categoría: <strong id="selected-category">Todos</strong></div>
+                <div class="category-buttons">
+                    <button class="category-button active" data-category="all">Todos</button>
+                    <button class="category-button" data-category="Cascos">Cascos</button>
+                    <button class="category-button" data-category="Ropa">Ropa</button>
+                    <button class="category-button" data-category="Accesorios">Accesorios</button>
+                    <button class="category-button" data-category="Componentes">Componentes</button>
+                </div>
+            </div>
+            <div id="grid-productos" class="productos-grid"></div>
+        </div>
+
+        <div id="carrito" class="panel">
+            <h2>Carrito de Compras</h2>
+            <ul id="lista-carrito"></ul>
+            <div id="total">Total: $0.00</div>
+            <div class="checkout-actions">
+                <button id="btn-pagar" type="button" style="display: none;">Proceder al Pago</button>
+            </div>
+        </div>
+
+        <section id="checkout-section" class="panel" style="display: none;">
+            <h2>Finalizar Compra</h2>
+            <p class="subtitle">Ingresa los datos de tu método de pago para completar el pedido.</p>
+            <form id="payment-form">
+                <div class="payment-methods">
+                    <label class="category-button active payment-method">
+                        <input type="radio" name="method" value="card" checked style="display:none"> Tarjeta
+                    </label>
+                    <label class="category-button payment-method">
+                        <input type="radio" name="method" value="paypal" style="display:none"> PayPal
+                    </label>
+                </div>
+
+                <div id="card-details">
+                    <div style="margin-bottom: 15px;">
+                        <label for="card-name">Nombre en la tarjeta</label>
+                        <input type="text" id="card-name" placeholder="Juan Pérez" required>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="card-number">Número de tarjeta</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="exp">Expiración</label>
+                            <input type="text" id="exp" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div>
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-actions" style="margin-top: 30px;">
+                    <button type="button" class="button-secondary" onclick="volverAlCarrito()">Volver</button>
+                    <button type="submit" class="button-primary">Confirmar Pago</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
